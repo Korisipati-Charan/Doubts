@@ -37,7 +37,7 @@ router.get("/login", (req, res, next) => {
 
 router.post("/login", passport.authenticate('local', { failureRedirect: '/login' , failureFlash: true }), async (req, res) => {
     req.flash("success", "Welcome back to wanderlust!");
-    res.redirect("/listings");
+    res.redirect(req.session.redirectUrl);
 });
 
 router.get("/logout", (req, res, next) => {
